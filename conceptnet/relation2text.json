@@ -1,0 +1,10 @@
+{"/r/AtLocation": "At Location", "/r/Contains" : "Contains", 
+"/r/IsA": "Is A", "r/rInstanceOf" : "Instance Of",
+"/r/PartOf": "Part Of", "/r/HasPart" : "Has Part",
+"/r/CapableOf": "Capable Of", "/r/IsPerformedBy" : "Is Performed By",
+"/r/HasContext": "Has Context", "/r/IsContextualizedBy" : "Is Contextualized By",
+"/r/HasProperty": "Has Property", "/r/IsPropertyOf" : "Is Property Of", 
+"/r/UsedFor": "Used For", "/r/IsPurposeOf" : "Is Purpose Of", 
+"/r/HasA": "Has A", "/r/BelongsTo" : "Belongs To", 
+"/r/MadeOf": "Made Of", "/r/Composes" : "Composes", 
+"/r/LocatedNear": "Located Near", "/r/Near" : "Near"}

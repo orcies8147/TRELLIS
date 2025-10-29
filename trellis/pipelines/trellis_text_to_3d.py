@@ -100,7 +100,9 @@ class TrellisTextTo3DPipeline(Pipeline):
         Returns:
             dict: The conditioning information
         """
+        print('START ENCODING PROMPT')
         cond = self.encode_text(prompt)
+        print("cond : ", cond.shape, cond)
         neg_cond = self.text_cond_model['null_cond']
         return {
             'cond': cond,
@@ -203,11 +205,14 @@ class TrellisTextTo3DPipeline(Pipeline):
     def run(
         self,
         prompt: str,
+        name:str,
+        mode: str = 'only_kg',
         num_samples: int = 1,
         seed: int = 42,
         sparse_structure_sampler_params: dict = {},
         slat_sampler_params: dict = {},
         formats: List[str] = ['mesh', 'gaussian', 'radiance_field'],
+        prompt2: str = ''
     ) -> dict:
         """
         Run the pipeline.
@@ -220,7 +225,21 @@ class TrellisTextTo3DPipeline(Pipeline):
             slat_sampler_params (dict): Additional parameters for the structured latent sampler.
             formats (List[str]): The formats to decode the structured latent to.
         """
+        print('RUNNING PIPELINE')
         cond = self.get_cond([prompt])
+        
+        if mode == 'text_w_kg':
+            cond2 = self.get_cond([prompt2])
+            avg1 = (cond['cond'] + cond2['cond']) / 2.0
+            avg2 = (cond['neg_cond'] + cond2['neg_cond']) / 2.0
+            cond = {
+                'cond' : avg1,
+                'neg_cond' : avg2
+            }
+
+
+        torch.save(cond, f'results/{name}_{mode}.pt')
+
         torch.manual_seed(seed)
         coords = self.sample_sparse_structure(cond, num_samples, sparse_structure_sampler_params)
         slat = self.sample_slat(cond, coords, slat_sampler_params)
